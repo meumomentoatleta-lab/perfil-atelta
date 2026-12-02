@@ -60,6 +60,10 @@ const achievementHistory = [
     title: "Liga Pernambucana de Futsal",
     detail: "Campeão Sub-11 (2026)",
   },
+  {
+    title: "Campeonato Pernambucana de Futsal",
+    detail: "Campeão Sub-11 (2026)",
+  },
 ];
 
 window.ATHLETE = {
@@ -226,6 +230,13 @@ window.ATHLETE = {
     },
 
     /* Vídeos de futebol 7 */
+    {
+      title: "Benfica x Orange - U11 ",
+      category: "Fut7",
+      duration: "",
+      date: "2026",
+      url: "",
+    },
     {
       title: "Benfica x Santa Cruz - U11 ",
       category: "Fut7",
