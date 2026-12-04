@@ -216,6 +216,31 @@
     const match = String(video.date || "").match(/\b(?:19|20)\d{2}\b/);
     return match ? match[0] : "Sem data";
   }
+  function getVideoDurationSeconds(duration) {
+    const parts = String(duration || "")
+      .trim()
+      .replace(/^:/, "")
+      .split(":");
+    if (parts.length < 2 || parts.length > 3 || parts.some((part) => !/^\d+$/.test(part))) {
+      return 0;
+    }
+    const values = parts.map(Number);
+    const seconds = values.pop();
+    const minutes = values.pop();
+    const hours = values.length ? values[0] : 0;
+    if (seconds >= 60 || minutes >= 60 && parts.length === 3) return 0;
+    return hours * 3600 + minutes * 60 + seconds;
+  }
+  function formatApproximateDuration(seconds) {
+    if (!seconds) return "duração não informada";
+    const totalMinutes = Math.max(1, Math.round(seconds / 60));
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+    const formatted = hours
+      ? `${hours} h${minutes ? ` ${minutes} min` : ""}`
+      : `${totalMinutes} min`;
+    return `aprox. ${formatted} de conteúdo`;
+  }
   const categories = [
     "Todos",
     ...new Set(videos.map((v) => v.category).filter(Boolean)),
@@ -265,9 +290,14 @@
     }, []);
     $("videoGrid").innerHTML = filtered.length
       ? yearGroups
-          .map(({ year, videos: yearVideos }) => `
+          .map(({ year, videos: yearVideos }) => {
+            const totalDuration = yearVideos.reduce(
+              (total, { video }) => total + getVideoDurationSeconds(video.duration),
+              0,
+            );
+            return `
       <details class="video-year-group" ${year === String(new Date().getFullYear()) ? "open" : ""}>
-        <summary class="video-year-heading"><span>${year}</span><span class="video-year-count">${yearVideos.length} ${yearVideos.length === 1 ? "VÍDEO" : "VÍDEOS"}</span></summary>
+        <summary class="video-year-heading"><span>${year}</span><span class="video-year-count">${yearVideos.length} ${yearVideos.length === 1 ? "vídeo" : "vídeos"} - ${formatApproximateDuration(totalDuration)}</span></summary>
         <div class="video-year-videos">
           ${yearVideos.map(({ video: v }) => {
             const videoId = getYouTubeVideoId(v.url);
@@ -281,7 +311,8 @@
       </article>`;
           }).join("")}
         </div>
-      </details>`)
+      </details>`;
+          })
           .join("")
       : `<div class="empty-videos">Nenhum vídeo cadastrado nesta categoria.</div>`;
     $("videoGrid")

@@ -155,7 +155,7 @@ body { background: #ffffff; }
 .video-year-heading::marker { content:""; }
 .video-year-heading::after { content:"+";font:600 20px var(--font);color:var(--text); }
 .video-year-group[open] > .video-year-heading::after { content:"−"; }
-.video-year-count { color:var(--muted);font:500 9px var(--font);letter-spacing:1px; }
+.video-year-count { color:var(--muted);font:500 11px var(--font);letter-spacing:0;text-align:right; }
 .video-year-videos { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:15px; }
 .video-year-heading:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
 @media (max-width:800px) { .video-year-videos { grid-template-columns:repeat(2,minmax(0,1fr)); } }
