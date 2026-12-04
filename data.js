@@ -57,12 +57,12 @@ const achievementHistory = [
     detail: "Campeão Sub-11 (2026)",
   },
   {
-    title: "Liga Pernambucana de Futsal",
+    title: "Super Pernambucano de Futsal",
     detail: "Campeão Sub-11 (2026)",
   },
   {
-    title: "Campeonato Pernambucana de Futsal",
-    detail: "Campeão Sub-11 (2026)",
+    title: "Campeonato Pernambucano de Futsal",
+    detail: "Vice-Campeão Sub-11 (2026)",
   },
 ];
 
@@ -82,7 +82,7 @@ window.ATHLETE = {
   nationality: "Brasileiro",
   email: "",
   instagram: "https://www.instagram.com/pietro_yamal/",
-  bio: "Atleta de Futsal e Futebol 7, atuando como Ala/Lateral pelo futsal do Náutico. Destaca-se pela velocidade, agilidade, coordenação motora e capacidade de organizar as jogadas, com preferência por assistências, finalizações e controle de bola.",
+  bio: "Atleta de Futsal e Futebol 7, atuando como Ala/Lateral. Destaca-se pela velocidade, agilidade, coordenação motora e capacidade de organizar as jogadas, com preferência por assistências, desarmes e controle de bola.",
   strengths: [
     "Velocidade",
     "Resistência",
@@ -119,6 +119,7 @@ window.ATHLETE = {
   allPhotosUrl: "",
   videos: [
     /* Vídeos de Futsal*/
+
     {
       title: "Náutico x Decisão U11 ",
       category: "Futsal",
@@ -209,9 +210,9 @@ window.ATHLETE = {
     {
       title: "Náutico x B5 - U10 ",
       category: "Futsal",
-      duration: "01:22",
+      duration: "02:57",
       date: "2025",
-      url: "",
+      url: "https://youtu.be/M4rl1nLHe88",
     },
     ,
     {
@@ -231,18 +232,18 @@ window.ATHLETE = {
 
     /* Vídeos de futebol 7 */
     {
-      title: "Benfica x Orange - U11 ",
+      title: "Benfica x Santa Cruz - U11 ",
       category: "Fut7",
       duration: "",
       date: "2026",
       url: "",
     },
     {
-      title: "Benfica x Santa Cruz - U11 ",
+      title: "Benfica x Orange - U11 ",
       category: "Fut7",
-      duration: "",
+      duration: "03:20",
       date: "2026",
-      url: "",
+      url: "https://youtu.be/fiPYa0AbdAQ",
     },
     {
       title: "Benfica x Sesc Goiana - U11 ",

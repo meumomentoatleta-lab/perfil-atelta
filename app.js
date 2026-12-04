@@ -255,12 +255,23 @@
       });
     $("videoCount").textContent =
       `${filtered.length} ${filtered.length === 1 ? "VÍDEO" : "VÍDEOS"}`;
+    const yearGroups = filtered.reduce((groups, item) => {
+      const currentGroup = groups[groups.length - 1];
+      if (!currentGroup || currentGroup.year !== item.year) {
+        groups.push({ year: item.year, videos: [] });
+      }
+      groups[groups.length - 1].videos.push(item);
+      return groups;
+    }, []);
     $("videoGrid").innerHTML = filtered.length
-      ? filtered
-          .map(({ video: v, year }, index) => {
+      ? yearGroups
+          .map(({ year, videos: yearVideos }) => `
+      <details class="video-year-group" ${year === String(new Date().getFullYear()) ? "open" : ""}>
+        <summary class="video-year-heading"><span>${year}</span><span class="video-year-count">${yearVideos.length} ${yearVideos.length === 1 ? "VÍDEO" : "VÍDEOS"}</span></summary>
+        <div class="video-year-videos">
+          ${yearVideos.map(({ video: v }) => {
             const videoId = getYouTubeVideoId(v.url);
             return `
-      ${index === 0 || filtered[index - 1].year !== year ? `<h3 class="video-year-heading">--- ${year} ---</h3>` : ""}
       <article class="video-card">
         <button class="video-thumb" type="button" ${videoId ? `data-video-id="${videoId}"` : "disabled"} aria-label="${videoId ? `Reproduzir: ${v.title}` : `Vídeo em breve: ${v.title}`}">
           ${v.thumbnail ? `<img class="video-thumbnail" src="${v.thumbnail}" alt="" loading="lazy">` : videoId ? `<img class="video-thumbnail" src="https://img.youtube.com/vi/${videoId}/hqdefault.jpg" alt="" loading="lazy">` : ""}
@@ -268,7 +279,9 @@
         </button>
         <div class="video-details"><div><strong>${v.title}</strong><small>${v.date || ""}</small></div>${videoId ? `<button class="video-open" type="button" data-video-id="${videoId}">Assistir ▶</button>` : ""}</div>
       </article>`;
-          })
+          }).join("")}
+        </div>
+      </details>`)
           .join("")
       : `<div class="empty-videos">Nenhum vídeo cadastrado nesta categoria.</div>`;
     $("videoGrid")

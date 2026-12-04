@@ -148,6 +148,18 @@ body { background: #ffffff; }
 .video-thumb .video-type, .video-open { color: #db2e2e; }
 .empty-videos { border-color: #d5dde3; color: #667580; }
 .contact-section { background: #fbeaea; color: #17212b; }
+
+.video-year-group { grid-column:1/-1;min-width:0; }
+.video-year-heading { display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none; }
+.video-year-heading::-webkit-details-marker { display:none; }
+.video-year-heading::marker { content:""; }
+.video-year-heading::after { content:"+";font:600 20px var(--font);color:var(--text); }
+.video-year-group[open] > .video-year-heading::after { content:"−"; }
+.video-year-count { color:var(--muted);font:500 9px var(--font);letter-spacing:1px; }
+.video-year-videos { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:15px; }
+.video-year-heading:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
+@media (max-width:800px) { .video-year-videos { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:560px) { .video-year-videos { grid-template-columns:1fr; } }
 .contact-section .eyebrow { color: #db2e2e; }
 .contact-section p { color: #667580; }
 .contact-button { background: #17212b; color: #ffffff; }
