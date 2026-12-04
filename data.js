@@ -232,18 +232,18 @@ window.ATHLETE = {
 
     /* Vídeos de futebol 7 */
     {
-      title: "Benfica x Santa Cruz - U11 ",
-      category: "Fut7",
-      duration: "",
-      date: "2026",
-      url: "",
-    },
-    {
       title: "Benfica x Orange - U11 ",
       category: "Fut7",
       duration: "03:20",
       date: "2026",
       url: "https://youtu.be/fiPYa0AbdAQ",
+    },
+    {
+      title: "Benfica x Santa Cruz - U11 ",
+      category: "Fut7",
+      duration: "03:18",
+      date: "2026",
+      url: "https://youtu.be/cJrrWJ9F9I4",
     },
     {
       title: "Benfica x Sesc Goiana - U11 ",
@@ -294,7 +294,7 @@ window.ATHLETE = {
 
     {
       title: "Treino de Futvolei - Filipinho",
-      category: "Futvolei",
+      category: "Treinos",
       duration: "1:08",
       date: "2026",
       url: "https://youtube.com/shorts/Bh41Km37fHo",
@@ -302,14 +302,14 @@ window.ATHLETE = {
 
     {
       title: "Treino de Futvolei - Royal",
-      category: "Futvolei",
+      category: "Treinos",
       duration: "1:34",
       date: "2026",
       url: "https://youtube.com/shorts/CgJD71PERTU",
     },
     /* Vídeos de Treinos */
     {
-      title: "Treino Náutico U11",
+      title: "Treino Futsal Náutico U11",
       category: "Treinos",
       duration: "01:40",
       date: "2026",
@@ -323,7 +323,7 @@ window.ATHLETE = {
       url: "https://youtube.com/shorts/X00HSGlytCQ",
     },
     {
-      title: "Treino Náutico U11",
+      title: "Treino Futsal Náutico U11",
       category: "Treinos",
       duration: "02:00",
       date: "2026",
