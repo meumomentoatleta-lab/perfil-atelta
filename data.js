@@ -57,6 +57,7 @@ const careerHistory = [
       },
     ],
   },
+
   {
     period: "2025 — ATUAL",
     club: "Benfica Recife",

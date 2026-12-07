@@ -17,7 +17,7 @@ O arquivo `data.js` concentra o conteúdo:
 - vídeos categorizados com links do YouTube;
 - contato e Instagram.
 
-Para editar o histórico, adicione ou remova objetos no array `careerHistory` em `data.js`. Cada registro aceita `period`, `club`, `category`, `modality` (por exemplo, `Futsal`, `Fut7` ou `Campo`) e `logo` (caminho ou URL do escudo; opcional).
+Para editar o histórico, adicione ou remova objetos no array `careerHistory` em `data.js`. Cada registro aceita `period`, `club`, `category`, `modality` (por exemplo, `Futsal`, `Fut7` ou `Campo`) e `logo` (caminho ou URL do escudo; opcional). Os clubes são exibidos em cartões numa faixa horizontal rolável.
 
 Cada item de `careerHistory` pode incluir uma lista `coach` com um objeto por professor. Cada objeto aceita `name`, `image` (caminho ou URL da foto) e `instagram`. Os perfis aparecem junto ao clube quando os três campos estão preenchidos; cada foto redonda abre o Instagram correspondente ao clicar.
 
