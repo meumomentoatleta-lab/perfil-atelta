@@ -382,7 +382,7 @@
               0,
             );
             return `
-      <details class="video-year-group" ${year === String(new Date().getFullYear()) ? "open" : ""}>
+      <details class="video-year-group">
         <summary class="video-year-heading"><span>${year}</span><span class="video-year-count">${yearVideos.length} ${yearVideos.length === 1 ? "vídeo" : "vídeos"} - ${formatApproximateDuration(totalDuration)}</span></summary>
         <div class="video-year-videos">
           ${yearVideos.map(({ video: v }) => {
