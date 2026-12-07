@@ -114,20 +114,90 @@
     })
     .join("");
 
-  $("careerTimeline").innerHTML = (a.career || [])
-    .map((item) => {
+  const career = a.career || [];
+  const getCareerStartYear = (item) => {
+    const match = String(item.period || "").match(/\b(?:19|20)\d{2}\b/);
+    return match ? Number(match[0]) : 0;
+  };
+  const orderedCareer = career
+    .map((item, index) => ({ item, index }))
+    .sort(
+      (left, right) =>
+        getCareerStartYear(right.item) - getCareerStartYear(left.item) ||
+        left.index - right.index,
+    );
+  $("careerTimeline").innerHTML = orderedCareer
+    .map(({ item }) => {
       const details = [item.category, item.modality]
         .filter(Boolean)
         .join(" • ");
-      return `<div class="timeline-item"><span class="timeline-period">${item.period}</span><div class="timeline-club">${item.logo ? `<img src="${item.logo}" alt="" aria-hidden="true" loading="lazy">` : ""}<strong>${item.club}</strong></div><small>${details}</small></div>`;
+      const coaches = Array.isArray(item.coach)
+        ? item.coach
+        : item.coach
+          ? [item.coach]
+          : [];
+      const coachProfiles = coaches
+        .filter((coach) => coach.name && coach.image && coach.instagram)
+        .map(
+          (coach) =>
+            `<div class="career-coach"><span class="mini-label">PROFESSOR</span><a class="coach-photo-link" href="${coach.instagram}" target="_blank" rel="noopener noreferrer" aria-label="Visitar Instagram de ${coach.name}"><img src="${coach.image}" alt=""></a><strong>${coach.name}</strong></div>`,
+        )
+        .join("");
+      return `<div class="timeline-item"><span class="timeline-period">${item.period}</span><div class="timeline-club">${item.logo ? `<img src="${item.logo}" alt="" aria-hidden="true" loading="lazy">` : ""}<strong>${item.club}</strong></div><small>${details}</small>${coachProfiles ? `<div class="career-coaches">${coachProfiles}</div>` : ""}</div>`;
     })
     .join("");
-  $("achievements").innerHTML = (a.achievements || [])
-    .map(
-      (item) =>
-        `<div class="achievement"><span class="achievement-star">★</span><div><strong>${item.title}</strong><small>${item.detail || ""}</small></div></div>`,
-    )
+  $("careerTimeline").querySelectorAll(".career-coach img").forEach((image) => {
+    image.addEventListener(
+      "error",
+      () => {
+        const profile = image.closest(".career-coach");
+        const profiles = profile.closest(".career-coaches");
+        profile.remove();
+        if (!profiles.querySelector(".career-coach")) profiles.remove();
+      },
+      { once: true },
+    );
+  });
+  const achievements = a.achievements || [];
+  const getAchievementYear = (item) => {
+    const match = String(item.detail || "").match(/\b(?:19|20)\d{2}\b/);
+    return match ? Number(match[0]) : 0;
+  };
+  const orderedAchievements = achievements
+    .map((item, index) => ({ item, index }))
+    .sort(
+      (left, right) =>
+        getAchievementYear(right.item) - getAchievementYear(left.item) ||
+        left.index - right.index,
+    );
+  $("achievements").innerHTML = orderedAchievements
+    .map(({ item, index }) => {
+      const image = typeof item.image === "string" ? item.image.trim() : "";
+      return `<div class="achievement"><span class="achievement-star">★</span><div class="achievement-content"><strong>${item.title}</strong><small>${item.detail || ""}</small></div>${
+        image
+          ? `<button class="achievement-proof" type="button" data-index="${index}" aria-label="Ampliar comprovante de ${item.title}"><img src="${image}" alt="" loading="lazy"><span>Ver foto</span></button>`
+          : ""
+      }</div>`;
+    })
     .join("");
+  $("achievements").querySelectorAll(".achievement-proof img").forEach((image) => {
+    image.addEventListener(
+      "error",
+      () => image.closest(".achievement-proof").remove(),
+      { once: true },
+    );
+  });
+  $("achievements").addEventListener("click", (e) => {
+    const button = e.target.closest(".achievement-proof");
+    if (!button) return;
+    const item = achievements[Number(button.dataset.index)];
+    const image = button.querySelector("img");
+    if (!item || !image || !image.complete || !image.naturalWidth) return;
+    openImageLightbox(
+      image.src,
+      `${item.title}${item.detail ? ` — ${item.detail}` : ""}`,
+    );
+  });
 
   const gallery = a.gallery || [];
   let currentPhoto = 0;
@@ -158,9 +228,14 @@
       showToast("Adicione a URL desta foto em data.js");
       return;
     }
-    $("lightboxImage").src = item.image;
-    $("lightboxImage").alt = item.caption || "Foto do atleta";
-    $("lightboxCaption").textContent = item.caption || "";
+    openImageLightbox(item.image, item.caption || "", true);
+  }
+  function openImageLightbox(image, caption, navigable = false) {
+    $("lightboxImage").src = image;
+    $("lightboxImage").alt = caption || "Foto do atleta";
+    $("lightboxCaption").textContent = caption;
+    $("lightboxPrev").hidden = !navigable;
+    $("lightboxNext").hidden = !navigable;
     $("lightbox").classList.add("open");
     $("lightbox").setAttribute("aria-hidden", "false");
   }

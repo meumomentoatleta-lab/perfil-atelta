@@ -11,6 +11,13 @@ const careerHistory = [
     category: "Categoria Sub-08",
     modality: "Futebol 7",
     logo: "escudos/geracao.jpg",
+    coach: [
+      {
+        name: "Marcelo de Paula",
+        image: "images/marcelo-geracao.jpeg",
+        instagram: "https://www.instagram.com/marcellodepaula_personal",
+      },
+    ],
   },
   {
     period: "2024 — 2025",
@@ -18,6 +25,18 @@ const careerHistory = [
     category: "Categoria Sub-09",
     modality: "Futsal",
     logo: "escudos/retro.png",
+    coach: [
+      {
+        name: "André (Tio Dé)",
+        image: "images/andre-retro.jpeg",
+        instagram: "https://www.instagram.com/andre.cristiano.3701",
+      },
+      {
+        name: "Augusto dos Santos",
+        image: "images/augusto-retro.jpeg",
+        instagram: "https://www.instagram.com/augustojogadoroficial",
+      },
+    ],
   },
   {
     period: "2025 — ATUAL",
@@ -25,6 +44,18 @@ const careerHistory = [
     category: "Categorias Sub-10, Sub-11",
     modality: "Futsal",
     logo: "escudos/logoNautico.png",
+    coach: [
+      {
+        name: "Thalyson Gonçalves",
+        image: "images/thalyson-nautico.jpeg",
+        instagram: "https://www.instagram.com/thalyson_93",
+      },
+      {
+        name: "Danilo Emmanuel",
+        image: "images/danilo-nautico.jpeg",
+        instagram: "https://www.instagram.com/danilooe99",
+      },
+    ],
   },
   {
     period: "2025 — ATUAL",
@@ -32,6 +63,13 @@ const careerHistory = [
     category: "Categorias Sub-10, Sub-11",
     modality: "Futebol 7",
     logo: "escudos/benfica.png",
+    coach: [
+      {
+        name: "Rodrigo Andrade",
+        image: "images/rodrigo-benfica.jpg",
+        instagram: "https://www.instagram.com/prof_rodrigoandrade",
+      },
+    ],
   },
 ];
 
@@ -39,30 +77,42 @@ const achievementHistory = [
   {
     title: "Copa Caruaru - Fut 7",
     detail: "Campeão prata Sub-08 (2023)",
+    image: "images/copa-caruaru.jpg",
   },
   {
     title: "Copa Caruaru - Fut 7",
     detail: "2º lugar ouro Sub-09 (2024)",
+    image: "images/copa-caruaru-2024.jpeg",
+  },
+  {
+    title: "Copa Trivela - Fut 7",
+    detail: "1º lugar Sub-09 (2024)",
+    image: "images/copa-trivela-2024.jpeg",
   },
   {
     title: "Copa Tronadon de Base - Futsal",
     detail: "Campeão Sub-10 (2025)",
+    image: "images/copa-tronadon.jpg",
   },
   {
     title: "Liga HD de Futsal",
     detail: "2º lugar Sub-10 (2025)",
+    image: "images/liga-hd.jpg",
   },
   {
     title: "Copa Pernambuco - Futsal",
     detail: "Campeão Sub-11 (2026)",
+    image: "images/copa-pernambuco.jpg",
   },
   {
     title: "Super Pernambucano de Futsal",
     detail: "Campeão Sub-11 (2026)",
+    image: "images/super-pernambucano.jpg",
   },
   {
     title: "Campeonato Pernambucano de Futsal",
     detail: "Vice-Campeão Sub-11 (2026)",
+    image: "images/campeonato-pernambucano.jpg",
   },
 ];
 

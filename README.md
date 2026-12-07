@@ -19,7 +19,9 @@ O arquivo `data.js` concentra o conteúdo:
 
 Para editar o histórico, adicione ou remova objetos no array `careerHistory` em `data.js`. Cada registro aceita `period`, `club`, `category`, `modality` (por exemplo, `Futsal`, `Fut7` ou `Campo`) e `logo` (caminho ou URL do escudo; opcional).
 
-Para editar títulos e conquistas, adicione ou remova objetos no array `achievementHistory` em `data.js`. Cada registro aceita `title` e `detail`.
+Cada item de `careerHistory` pode incluir uma lista `coach` com um objeto por professor. Cada objeto aceita `name`, `image` (caminho ou URL da foto) e `instagram`. Os perfis aparecem junto ao clube quando os três campos estão preenchidos; cada foto redonda abre o Instagram correspondente ao clicar.
+
+Para editar títulos e conquistas, adicione ou remova objetos no array `achievementHistory` em `data.js`. Cada registro aceita `title`, `detail` e `image` (opcional, caminho ou URL da foto do comprovante). A foto aparece à direita do título e pode ser ampliada ao clicar.
 
 ### Fotos
 Informe URLs públicas nos campos `heroImage`, `portraitImage` e `gallery[].image`. Se os campos ficarem vazios, a página apresenta blocos visuais de demonstração. Para uma publicação real, hospede as fotos em um serviço/CDN e use os endereços HTTPS.
