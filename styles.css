@@ -67,8 +67,8 @@ h2 { margin:0;font:600 38px/.98 var(--display);letter-spacing:.2px; }
 .rating-scale { color:#84919c;font-size:10px; }
 .attribute-bars { display:grid;gap:17px;margin-top:25px; }
 .attribute-row { display:grid;grid-template-columns:100px 1fr 28px;gap:10px;align-items:center; }.attribute-name { color:#cbd3d9;font-size:11px; }.bar-track { height:6px;background:#2b3945;overflow:hidden; }.bar-fill { height:100%;background:var(--accent); }.attribute-value { color:var(--accent);font:600 17px var(--display);text-align:right; }
-.career-grid { display:grid;grid-template-columns:1fr;gap:18px; }.panel-title { display:flex;align-items:center;gap:13px;margin-bottom:22px; }.title-icon { display:grid;place-items:center;width:36px;height:36px;background:#263440;color:var(--accent);font-size:20px; }.title-icon.trophy { color:#f3cf6a; }
-.timeline { display:flex;gap:14px;margin:0;padding:2px 2px 12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#aab5bd #edf1f3;-webkit-overflow-scrolling:touch; }
+.career-grid { display:grid;grid-template-columns:minmax(0,1fr);gap:18px; }.career-grid > .content-panel { min-width:0; }.panel-title { display:flex;align-items:center;gap:13px;margin-bottom:22px; }.title-icon { display:grid;place-items:center;width:36px;height:36px;background:#263440;color:var(--accent);font-size:20px; }.title-icon.trophy { color:#f3cf6a; }
+.timeline { display:flex;min-width:0;gap:14px;margin:0;padding:2px 2px 12px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#aab5bd #edf1f3;-webkit-overflow-scrolling:touch; }
 .timeline::-webkit-scrollbar { height:8px; }
 .timeline::-webkit-scrollbar-track { background:#edf1f3; }
 .timeline::-webkit-scrollbar-thumb { background:#aab5bd;border-radius:4px; }
