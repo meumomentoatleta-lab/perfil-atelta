@@ -198,6 +198,17 @@
       `${item.title}${item.detail ? ` — ${item.detail}` : ""}`,
     );
   });
+  const competitions = a.competitions || [];
+  $("competitionGrid").innerHTML = competitions.length
+    ? competitions
+        .map((competition) => {
+          const details = [competition.category, competition.modality]
+            .filter(Boolean)
+            .join(" • ");
+          return `<article class="competition-card"><div class="competition-status"><span class="competition-on-dot" aria-hidden="true"></span><span>EM DISPUTA</span></div><h3>${competition.name}</h3>${details ? `<p>${details}</p>` : ""}</article>`;
+        })
+        .join("")
+    : `<p class="empty-competitions">Nenhuma competição informada no momento.</p>`;
 
   const gallery = a.gallery || [];
   let currentPhoto = 0;

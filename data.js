@@ -143,7 +143,7 @@ window.ATHLETE = {
     "Flexibilidade",
   ],
   overall: 2015,
-  updated: "ATUALIZADO EM 19/11/2026",
+  updated: "ATUALIZADO EM 06/12/2026",
   heroImage: "images/capa.png",
   portraitImage: "images/3x4.jpg",
   shareImage: "images/3x4.jpg",
@@ -160,6 +160,13 @@ window.ATHLETE = {
     { name: "Assistência", value: 90, groups: ["attack"] },
   ],
   career: careerHistory,
+  competitions: [
+    { name: "Liga Pernambucana de Futsal - U11" },
+    { name: "Copa ASPE de Futsal - U11" },
+    { name: "Open Recife Fut7 - U11" },
+    { name: "Super Copa Metropolitana Fut7 - U11" },
+    { name: "PECUP 2026 - U11" },
+  ],
   achievements: achievementHistory,
   gallery: [
     { image: "images/em-campo.jpg", caption: "Em campo" },

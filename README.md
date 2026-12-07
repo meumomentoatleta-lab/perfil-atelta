@@ -21,6 +21,8 @@ Para editar o histórico, adicione ou remova objetos no array `careerHistory` em
 
 Cada item de `careerHistory` pode incluir uma lista `coach` com um objeto por professor. Cada objeto aceita `name`, `image` (caminho ou URL da foto) e `instagram`. Os perfis aparecem junto ao clube quando os três campos estão preenchidos; cada foto redonda abre o Instagram correspondente ao clicar.
 
+Para cadastrar as competições que o atleta está disputando, adicione objetos ao array `competitions` em `window.ATHLETE`, com `name` e, opcionalmente, `category` e `modality`. A seção indica as competições ativas com um ponto pulsante “EM DISPUTA”.
+
 Para editar títulos e conquistas, adicione ou remova objetos no array `achievementHistory` em `data.js`. Cada registro aceita `title`, `detail` e `image` (opcional, caminho ou URL da foto do comprovante). A foto aparece à direita do título e pode ser ampliada ao clicar.
 
 ### Fotos
