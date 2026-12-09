@@ -50,10 +50,6 @@
   $("portraitName").textContent = safe(a.name, "ATLETA").toUpperCase();
   $("portraitPosition").textContent =
     `${safe(a.role, "ATLETA").toUpperCase()} • ${safe(a.shirtNumber, "—")}`;
-  $("athleteBio").textContent = safe(
-    a.bio,
-    "Adicione uma apresentação para este atleta.",
-  );
   $("year").textContent = new Date().getFullYear();
   $("contactButton").href = safe(a.instagram, "#");
   $("allPhotosLink").href = safe(a.allPhotosUrl, "#");
@@ -205,7 +201,7 @@
           const details = [competition.category, competition.modality]
             .filter(Boolean)
             .join(" • ");
-          return `<article class="competition-card"><div class="competition-status"><span class="competition-on-dot" aria-hidden="true"></span><span>EM DISPUTA</span></div><h3>${competition.name}</h3>${details ? `<p>${details}</p>` : ""}</article>`;
+          return `<article class="competition-card"><h3>${competition.name}</h3>${details ? `<p>${details}</p>` : ""}</article>`;
         })
         .join("")
     : `<p class="empty-competitions">Nenhuma competição informada no momento.</p>`;

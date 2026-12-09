@@ -93,27 +93,27 @@ const achievementHistory = [
   {
     title: "Copa Tronadon de Base - Futsal",
     detail: "Campeão Sub-10 (2025)",
-    image: "images/copa-tronadon.jpg",
+    image: "images/tronadon.jpeg",
   },
   {
     title: "Liga HD de Futsal",
-    detail: "2º lugar Sub-10 (2025)",
-    image: "images/liga-hd.jpg",
+    detail: "3º lugar Sub-11 (2026)",
+    image: "images/HD.jpeg",
   },
   {
     title: "Copa Pernambuco - Futsal",
     detail: "Campeão Sub-11 (2026)",
-    image: "images/copa-pernambuco.jpg",
+    image: "images/COPA-PERNAMBUCO.jpeg",
   },
   {
     title: "Super Pernambucano de Futsal",
     detail: "Campeão Sub-11 (2026)",
-    image: "images/super-pernambucano.jpg",
+    image: "images/SUPERLIGA.jpeg",
   },
   {
     title: "Campeonato Pernambucano de Futsal",
     detail: "Vice-Campeão Sub-11 (2026)",
-    image: "images/campeonato-pernambucano.jpg",
+    image: "images/PERNAMBUCANO.jpeg",
   },
 ];
 
@@ -145,8 +145,8 @@ window.ATHLETE = {
   overall: 2015,
   updated: "ATUALIZADO EM 06/12/2026",
   heroImage: "images/capa.png",
-  portraitImage: "images/3x4.jpg",
-  shareImage: "images/3x4.jpg",
+  portraitImage: "images/perfil.jpeg",
+  shareImage: "images/perfil.jpeg",
   attributes: [
     { name: "Finalização", value: 60, groups: ["attack"] },
     { name: "Velocidade", value: 85, groups: ["attack", "defense"] },
