@@ -120,16 +120,16 @@ const achievementHistory = [
 window.ATHLETE = {
   name: "Pietro",
   fullName: "Pietro Teixeira Rodrigues",
-  role: "Ala / Lateral / Meio-campo",
-  sport: "Futsal e Futebol 7",
+  role: "Ala / Lateral",
+  sport: "",
   club: "Náutico",
   location: "Paulista, PE",
   age: "11 anos",
   birthYear: "2015",
   height: "140 cm",
-  weight: "33 kg",
+  weight: "32 kg",
   dominantFoot: "Direito",
-  shirtNumber: "20",
+  shirtNumber: "",
   nationality: "Brasileiro",
   email: "",
   instagram: "https://www.instagram.com/pietro_yamal/",
@@ -143,7 +143,7 @@ window.ATHLETE = {
     "Flexibilidade",
   ],
   overall: 2015,
-  updated: "ATUALIZADO EM 06/12/2026",
+  updated: "ATUALIZADO EM 13/12/2026",
   heroImage: "images/capa.png",
   portraitImage: "images/perfil.jpeg",
   shareImage: "images/perfil.jpeg",
@@ -165,7 +165,6 @@ window.ATHLETE = {
     { name: "Copa ASPE de Futsal - U11" },
     { name: "Open Recife Fut7 - U11" },
     { name: "Super Copa Metropolitana Fut7 - U11" },
-    { name: "PECUP 2026 - U11" },
   ],
   achievements: achievementHistory,
   gallery: [
@@ -177,7 +176,13 @@ window.ATHLETE = {
   allPhotosUrl: "",
   videos: [
     /* Vídeos de Futsal*/
-
+    {
+      title: "Náutico x  U11 ",
+      category: "Futsal",
+      duration: "02:59",
+      date: "2026",
+      url: " https://www.youtube.com/watch?v=W6yGVYX-ukQ",
+    },
     {
       title: "Náutico x Decisão U11 ",
       category: "Futsal",
@@ -289,6 +294,20 @@ window.ATHLETE = {
     },
 
     /* Vídeos de futebol 7 */
+    {
+      title: "Benfica x GM2 - U11 ",
+      category: "Fut7",
+      duration: "04:09",
+      date: "2026",
+      url: "",
+    },
+    {
+      title: "Benfica x RAIO - U11 ",
+      category: "Fut7",
+      duration: "02:09",
+      date: "2026",
+      url: "https://youtu.be/ZJqdxrzOZnA",
+    },
     {
       title: "Benfica x Orange - U11 ",
       category: "Fut7",

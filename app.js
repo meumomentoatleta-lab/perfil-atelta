@@ -14,12 +14,20 @@
     const meta = document.querySelector(selector);
     if (meta) meta.setAttribute(attribute, value);
   };
-  setMeta('meta[name="description"]', "content", `Perfil esportivo de ${athleteName}. Currículo, características, conquistas, fotos e vídeos.`);
+  setMeta(
+    'meta[name="description"]',
+    "content",
+    `Perfil esportivo de ${athleteName}. Currículo, características, conquistas, fotos e vídeos.`,
+  );
   setMeta('meta[property="og:title"]', "content", profileTitle);
   setMeta('meta[property="og:description"]', "content", profileDescription);
   setMeta('meta[name="twitter:title"]', "content", profileTitle);
   setMeta('meta[name="twitter:description"]', "content", profileDescription);
-  setMeta('meta[property="og:image:alt"]', "content", `Foto de perfil de ${athleteName}`);
+  setMeta(
+    'meta[property="og:image:alt"]',
+    "content",
+    `Foto de perfil de ${athleteName}`,
+  );
 
   const shareImage = safe(a.shareImage, a.portraitImage, "");
   if (shareImage) {
@@ -29,7 +37,11 @@
         ? new URL(shareImage, location.href).href
         : shareImage;
     setMeta('meta[property="og:image"]', "content", absoluteImageUrl);
-    setMeta('meta[property="og:image:secure_url"]', "content", absoluteImageUrl);
+    setMeta(
+      'meta[property="og:image:secure_url"]',
+      "content",
+      absoluteImageUrl,
+    );
     setMeta('meta[name="twitter:image"]', "content", absoluteImageUrl);
   }
   if (/^https?:\/\//i.test(location.href)) {
@@ -39,7 +51,7 @@
   }
   $("athleteName").textContent = safe(a.name, "NOME DO ATLETA").toUpperCase();
   $("athleteRole").innerHTML =
-    `${safe(a.role, "Atleta").toUpperCase()} <i>•</i> ${safe(a.sport, "Esporte").toUpperCase()}`;
+    `${safe(a.role, "Atleta").toUpperCase()} <i>•</i> ${safe(a.sport, "").toUpperCase()}`;
   $("clubBadge").textContent = safe(a.club, "CLUBE");
   $("locationBadge").textContent = safe(
     a.location,
@@ -142,18 +154,20 @@
       return `<div class="timeline-item"><span class="timeline-period">${item.period}</span><div class="timeline-club">${item.logo ? `<img src="${item.logo}" alt="" aria-hidden="true" loading="lazy">` : ""}<strong>${item.club}</strong></div><small>${details}</small>${coachProfiles ? `<div class="career-coaches">${coachProfiles}</div>` : ""}</div>`;
     })
     .join("");
-  $("careerTimeline").querySelectorAll(".career-coach img").forEach((image) => {
-    image.addEventListener(
-      "error",
-      () => {
-        const profile = image.closest(".career-coach");
-        const profiles = profile.closest(".career-coaches");
-        profile.remove();
-        if (!profiles.querySelector(".career-coach")) profiles.remove();
-      },
-      { once: true },
-    );
-  });
+  $("careerTimeline")
+    .querySelectorAll(".career-coach img")
+    .forEach((image) => {
+      image.addEventListener(
+        "error",
+        () => {
+          const profile = image.closest(".career-coach");
+          const profiles = profile.closest(".career-coaches");
+          profile.remove();
+          if (!profiles.querySelector(".career-coach")) profiles.remove();
+        },
+        { once: true },
+      );
+    });
   const achievements = a.achievements || [];
   const getAchievementYear = (item) => {
     const match = String(item.detail || "").match(/\b(?:19|20)\d{2}\b/);
@@ -176,13 +190,15 @@
       }</div>`;
     })
     .join("");
-  $("achievements").querySelectorAll(".achievement-proof img").forEach((image) => {
-    image.addEventListener(
-      "error",
-      () => image.closest(".achievement-proof").remove(),
-      { once: true },
-    );
-  });
+  $("achievements")
+    .querySelectorAll(".achievement-proof img")
+    .forEach((image) => {
+      image.addEventListener(
+        "error",
+        () => image.closest(".achievement-proof").remove(),
+        { once: true },
+      );
+    });
   $("achievements").addEventListener("click", (e) => {
     const button = e.target.closest(".achievement-proof");
     if (!button) return;
@@ -303,14 +319,18 @@
       .trim()
       .replace(/^:/, "")
       .split(":");
-    if (parts.length < 2 || parts.length > 3 || parts.some((part) => !/^\d+$/.test(part))) {
+    if (
+      parts.length < 2 ||
+      parts.length > 3 ||
+      parts.some((part) => !/^\d+$/.test(part))
+    ) {
       return 0;
     }
     const values = parts.map(Number);
     const seconds = values.pop();
     const minutes = values.pop();
     const hours = values.length ? values[0] : 0;
-    if (seconds >= 60 || minutes >= 60 && parts.length === 3) return 0;
+    if (seconds >= 60 || (minutes >= 60 && parts.length === 3)) return 0;
     return hours * 3600 + minutes * 60 + seconds;
   }
   function formatApproximateDuration(seconds) {
@@ -347,7 +367,9 @@
   });
   function renderVideos() {
     const filtered = videos
-      .filter((v) => activeCategory === "Todos" || v.category === activeCategory)
+      .filter(
+        (v) => activeCategory === "Todos" || v.category === activeCategory,
+      )
       .map((video, index) => ({ video, index, year: getVideoYear(video) }))
       .sort((a, b) => {
         if (a.year !== b.year) {
@@ -357,8 +379,10 @@
         }
         const aDate = Date.parse(a.video.date);
         const bDate = Date.parse(b.video.date);
-        return (Number.isNaN(bDate) ? 0 : bDate) -
-          (Number.isNaN(aDate) ? 0 : aDate) || a.index - b.index;
+        return (
+          (Number.isNaN(bDate) ? 0 : bDate) -
+            (Number.isNaN(aDate) ? 0 : aDate) || a.index - b.index
+        );
       });
     $("videoCount").textContent =
       `${filtered.length} ${filtered.length === 1 ? "VÍDEO" : "VÍDEOS"}`;
@@ -374,16 +398,18 @@
       ? yearGroups
           .map(({ year, videos: yearVideos }) => {
             const totalDuration = yearVideos.reduce(
-              (total, { video }) => total + getVideoDurationSeconds(video.duration),
+              (total, { video }) =>
+                total + getVideoDurationSeconds(video.duration),
               0,
             );
             return `
       <details class="video-year-group">
         <summary class="video-year-heading"><span>${year}</span><span class="video-year-count">${yearVideos.length} ${yearVideos.length === 1 ? "vídeo" : "vídeos"} - ${formatApproximateDuration(totalDuration)}</span></summary>
         <div class="video-year-videos">
-          ${yearVideos.map(({ video: v }) => {
-            const videoId = getYouTubeVideoId(v.url);
-            return `
+          ${yearVideos
+            .map(({ video: v }) => {
+              const videoId = getYouTubeVideoId(v.url);
+              return `
       <article class="video-card">
         <button class="video-thumb" type="button" ${videoId ? `data-video-id="${videoId}"` : "disabled"} aria-label="${videoId ? `Reproduzir: ${v.title}` : `Vídeo em breve: ${v.title}`}">
           ${v.thumbnail ? `<img class="video-thumbnail" src="${v.thumbnail}" alt="" loading="lazy">` : videoId ? `<img class="video-thumbnail" src="https://img.youtube.com/vi/${videoId}/hqdefault.jpg" alt="" loading="lazy">` : ""}
@@ -391,7 +417,8 @@
         </button>
         <div class="video-details"><div><strong>${v.title}</strong><small>${v.date || ""}</small></div>${videoId ? `<button class="video-open" type="button" data-video-id="${videoId}">Assistir ▶</button>` : ""}</div>
       </article>`;
-          }).join("")}
+            })
+            .join("")}
         </div>
       </details>`;
           })
