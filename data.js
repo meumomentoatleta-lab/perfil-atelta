@@ -176,13 +176,7 @@ window.ATHLETE = {
   allPhotosUrl: "",
   videos: [
     /* Vídeos de Futsal*/
-    {
-      title: "Náutico x  U11 ",
-      category: "Futsal",
-      duration: "02:59",
-      date: "2026",
-      url: " https://www.youtube.com/watch?v=W6yGVYX-ukQ",
-    },
+
     {
       title: "Náutico x Decisão U11 ",
       category: "Futsal",
@@ -294,13 +288,7 @@ window.ATHLETE = {
     },
 
     /* Vídeos de futebol 7 */
-    {
-      title: "Benfica x GM2 - U11 ",
-      category: "Fut7",
-      duration: "04:09",
-      date: "2026",
-      url: "",
-    },
+
     {
       title: "Benfica x RAIO - U11 ",
       category: "Fut7",
