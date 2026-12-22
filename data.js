@@ -137,7 +137,7 @@ window.ATHLETE = {
   fullName: "Pietro Teixeira Rodrigues",
   role: "Ala / Lateral",
   sport: "",
-  club: "Náutico",
+  club: "Náutico e Benfica Recife",
   location: "Paulista, PE",
   age: "11 anos",
   birthYear: "2015",

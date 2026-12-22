@@ -75,7 +75,7 @@
     ["PÉ DOMINANTE", a.dominantFoot],
     ["POSIÇÃO", a.role],
     ["CLUBE ATUAL", a.club],
-    ["LOCAL DE RESIDÊNCIA", a.location],
+    ["RESIDÊNCIA", a.location],
     ["NACIONALIDADE", a.nationality],
   ].filter((x) => x[1]);
   $("quickFacts").innerHTML = facts
@@ -180,7 +180,8 @@
     return groups;
   }, []);
   $("achievements").innerHTML = achievementGroups
-    .map(({ label, entries }, groupIndex) => `
+    .map(
+      ({ label, entries }, groupIndex) => `
       <details class="achievement-year-group"${groupIndex === 0 ? " open" : ""}>
         <summary class="achievement-year-heading">
           <span>${label}</span>
@@ -189,7 +190,8 @@
         <div class="achievement-year-items">
           ${entries
             .map(({ item, index }) => {
-              const image = typeof item.image === "string" ? item.image.trim() : "";
+              const image =
+                typeof item.image === "string" ? item.image.trim() : "";
               return `<div class="achievement"><span class="achievement-star">★</span><div class="achievement-content"><strong>${item.title}</strong><small>${item.detail || ""}</small></div>${
                 image
                   ? `<button class="achievement-proof" type="button" data-index="${index}" aria-label="Ampliar comprovante de ${item.title}"><img src="${image}" alt="" loading="lazy"><span>Ver foto</span></button>`
@@ -199,7 +201,8 @@
             .join("")}
         </div>
       </details>
-    `)
+    `,
+    )
     .join("");
   $("achievements")
     .querySelectorAll(".achievement-proof img")
