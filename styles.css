@@ -177,10 +177,24 @@ body { background: #ffffff; }
 .achievement-proof img { display:block;width:100%;height:100%;object-fit:cover; }
 .achievement-proof span { position:absolute;right:0;bottom:0;left:0;padding:3px;background:#17212bcc;color:#fff;font-size:8px;letter-spacing:.5px;text-align:center; }
 .achievement-proof:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+.achievement-year-group { border-bottom:1px solid var(--line); }
+.achievement-year-group:last-child { border-bottom:0; }
+.achievement-year-heading { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;cursor:pointer;list-style:none;color:var(--accent);font:600 24px/1 var(--display);letter-spacing:1px; }
+.achievement-year-heading::-webkit-details-marker { display:none; }
+.achievement-year-heading::marker { content:""; }
+.achievement-year-heading::after { content:"+";color:var(--text);font:600 20px var(--font); }
+.achievement-year-group[open] > .achievement-year-heading::after { content:"−"; }
+.achievement-year-count { color:var(--muted);font:500 11px var(--font);letter-spacing:0;text-align:right; }
+.achievement-year-heading:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
+.achievement-year-items { display:grid;gap:0; }
 .competition-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px 24px; }
 .competition-card { min-width:0;padding:10px 0 8px;border-top:1px solid var(--line);background:transparent; }
 .competition-card h3 { margin:0 0 4px;color:#344250;font:600 18px/1.15 var(--display); }
 .competition-card p { margin:0;color:var(--muted);font-size:10px; }
+.competition-card-heading { display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px; }
+.competition-card-heading h3 { margin:0; }
+.competition-status { display:inline-flex;align-items:center;gap:6px;color:#16833c;font-size:9px;font-weight:800;letter-spacing:.8px;white-space:nowrap; }
+.competition-status span { width:8px;height:8px;border-radius:50%;background:#20a84b;box-shadow:0 0 0 3px #20a84b20; }
 .empty-competitions { margin:0;padding:18px;border:1px dashed var(--line);color:var(--muted);font-size:12px; }
 @media (max-width:800px) { .video-year-videos { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:560px) { .video-year-videos { grid-template-columns:1fr; } }

@@ -52,11 +52,6 @@
   $("athleteName").textContent = safe(a.name, "NOME DO ATLETA").toUpperCase();
   $("athleteRole").innerHTML =
     `${safe(a.role, "Atleta").toUpperCase()} <i>•</i> ${safe(a.sport, "").toUpperCase()}`;
-  $("clubBadge").textContent = safe(a.club, "CLUBE");
-  $("locationBadge").textContent = safe(
-    a.location,
-    "LOCALIZAÇÃO",
-  ).toUpperCase();
   $("overallScore").textContent = safe(a.overall, "—");
   $("updatedLabel").textContent = safe(a.updated, "PERFIL");
   $("portraitName").textContent = safe(a.name, "ATLETA").toUpperCase();
@@ -88,6 +83,8 @@
     ["ALTURA / PESO", [a.height, a.weight].filter(Boolean).join(" • ")],
     ["PÉ DOMINANTE", a.dominantFoot],
     ["POSIÇÃO", a.role],
+    ["CLUBE ATUAL", a.club],
+    ["LOCAL DE RESIDÊNCIA", a.location],
     ["NACIONALIDADE", a.nationality],
   ].filter((x) => x[1]);
   $("quickFacts").innerHTML = facts
@@ -180,15 +177,38 @@
         getAchievementYear(right.item) - getAchievementYear(left.item) ||
         left.index - right.index,
     );
-  $("achievements").innerHTML = orderedAchievements
-    .map(({ item, index }) => {
-      const image = typeof item.image === "string" ? item.image.trim() : "";
-      return `<div class="achievement"><span class="achievement-star">★</span><div class="achievement-content"><strong>${item.title}</strong><small>${item.detail || ""}</small></div>${
-        image
-          ? `<button class="achievement-proof" type="button" data-index="${index}" aria-label="Ampliar comprovante de ${item.title}"><img src="${image}" alt="" loading="lazy"><span>Ver foto</span></button>`
-          : ""
-      }</div>`;
-    })
+  const achievementGroups = orderedAchievements.reduce((groups, entry) => {
+    const year = getAchievementYear(entry.item);
+    const label = year ? String(year) : "Sem ano";
+    let group = groups.find((item) => item.label === label);
+    if (!group) {
+      group = { label, entries: [] };
+      groups.push(group);
+    }
+    group.entries.push(entry);
+    return groups;
+  }, []);
+  $("achievements").innerHTML = achievementGroups
+    .map(({ label, entries }, groupIndex) => `
+      <details class="achievement-year-group"${groupIndex === 0 ? " open" : ""}>
+        <summary class="achievement-year-heading">
+          <span>${label}</span>
+          <span class="achievement-year-count">${entries.length} ${entries.length === 1 ? "conquista" : "conquistas"}</span>
+        </summary>
+        <div class="achievement-year-items">
+          ${entries
+            .map(({ item, index }) => {
+              const image = typeof item.image === "string" ? item.image.trim() : "";
+              return `<div class="achievement"><span class="achievement-star">★</span><div class="achievement-content"><strong>${item.title}</strong><small>${item.detail || ""}</small></div>${
+                image
+                  ? `<button class="achievement-proof" type="button" data-index="${index}" aria-label="Ampliar comprovante de ${item.title}"><img src="${image}" alt="" loading="lazy"><span>Ver foto</span></button>`
+                  : ""
+              }</div>`;
+            })
+            .join("")}
+        </div>
+      </details>
+    `)
     .join("");
   $("achievements")
     .querySelectorAll(".achievement-proof img")
@@ -217,7 +237,7 @@
           const details = [competition.category, competition.modality]
             .filter(Boolean)
             .join(" • ");
-          return `<article class="competition-card"><h3>${competition.name}</h3>${details ? `<p>${details}</p>` : ""}</article>`;
+          return `<article class="competition-card"><div class="competition-card-heading"><h3>${competition.name}</h3><span class="competition-status" aria-label="Competição ativa"><span aria-hidden="true"></span>ATIVA</span></div>${details ? `<p>${details}</p>` : ""}</article>`;
         })
         .join("")
     : `<p class="empty-competitions">Nenhuma competição informada no momento.</p>`;

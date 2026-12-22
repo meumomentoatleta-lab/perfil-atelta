@@ -97,7 +97,7 @@ const achievementHistory = [
   },
   {
     title: "Liga HD de Futsal",
-    detail: "3º lugar Sub-11 (2026)",
+    detail: "Campeão Prata Sub-11 (2026)",
     image: "images/HD.jpeg",
   },
   {
@@ -114,6 +114,21 @@ const achievementHistory = [
     title: "Campeonato Pernambucano de Futsal",
     detail: "Vice-Campeão Sub-11 (2026)",
     image: "images/PERNAMBUCANO.jpeg",
+  },
+  {
+    title: "Liga Pernambucana de Futsal",
+    detail: "Campeão Sub-11 (2026)",
+    image: "",
+  },
+  {
+    title: "Circuito Pernambucano de Fut7",
+    detail: "Campeão Prata Sub-11 (2026)",
+    image: "images/circuito-pe-2026.jpeg",
+  },
+  {
+    title: "Campeonato Metropolitano de Fut7",
+    detail: "Vice-Campeão Sub-11 (2026)",
+    image: "",
   },
 ];
 
@@ -143,29 +158,24 @@ window.ATHLETE = {
     "Flexibilidade",
   ],
   overall: 2015,
-  updated: "ATUALIZADO EM 13/12/2026",
+  updated: "ATUALIZADO EM 22/12/2026",
   heroImage: "images/capa.png",
   portraitImage: "images/perfil.jpeg",
   shareImage: "images/perfil.jpeg",
   attributes: [
     { name: "Finalização", value: 60, groups: ["attack"] },
-    { name: "Velocidade", value: 85, groups: ["attack", "defense"] },
+    { name: "Velocidade", value: 80, groups: ["attack", "defense"] },
     { name: "Drible", value: 70, groups: ["attack"] },
     { name: "Passe", value: 90, groups: ["attack"] },
-    { name: "Visão de jogo", value: 70, groups: ["attack"] },
-    { name: "Marcação", value: 77, groups: ["defense"] },
+    { name: "Visão de jogo", value: 75, groups: ["attack"] },
+    { name: "Marcação", value: 80, groups: ["defense"] },
     { name: "Controle de bola", value: 85, groups: ["attack"] },
-    { name: "Resistência", value: 84, groups: ["defense"] },
+    { name: "Resistência", value: 85, groups: ["defense"] },
     { name: "Precisão", value: 80, groups: ["attack"] },
     { name: "Assistência", value: 90, groups: ["attack"] },
   ],
   career: careerHistory,
-  competitions: [
-    { name: "Liga Pernambucana de Futsal - U11" },
-    { name: "Copa ASPE de Futsal - U11" },
-    { name: "Open Recife Fut7 - U11" },
-    { name: "Super Copa Metropolitana Fut7 - U11" },
-  ],
+  competitions: [{ name: "Copa ASPE de Futsal - U11" }],
   achievements: achievementHistory,
   gallery: [
     { image: "images/em-campo.jpg", caption: "Em campo" },
