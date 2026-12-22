@@ -49,11 +49,6 @@
   } else {
     setMeta('meta[property="og:url"]', "content", "");
   }
-  $("athleteName").textContent = safe(a.name, "NOME DO ATLETA").toUpperCase();
-  $("athleteRole").innerHTML =
-    `${safe(a.role, "Atleta").toUpperCase()} <i>•</i> ${safe(a.sport, "").toUpperCase()}`;
-  $("overallScore").textContent = safe(a.overall, "—");
-  $("updatedLabel").textContent = safe(a.updated, "PERFIL");
   $("portraitName").textContent = safe(a.name, "ATLETA").toUpperCase();
   $("portraitPosition").textContent =
     `${safe(a.role, "ATLETA").toUpperCase()} • ${safe(a.shirtNumber, "—")}`;
@@ -66,10 +61,6 @@
       showToast("Adicione o link da galeria em data.js");
     });
 
-  if (a.heroImage)
-    $("heroPhoto").style.backgroundImage =
-      `linear-gradient(90deg, #10172022, #101720cc), url("${a.heroImage}")`;
-  if (a.heroImage) $("heroPhoto").style.backgroundSize = "cover";
   if (a.portraitImage) {
     $("portrait").innerHTML =
       `<img src="${a.portraitImage}" alt="Foto de ${safe(a.name, "atleta")}">`;
@@ -472,7 +463,8 @@
   }
   renderVideos();
 
-  $("shareButton").addEventListener("click", async () => {
+  const shareButton = $("shareButton");
+  shareButton?.addEventListener("click", async () => {
     const shareData = {
       title: document.title,
       text: `Confira o perfil esportivo de ${safe(a.name, "atleta")}.`,
