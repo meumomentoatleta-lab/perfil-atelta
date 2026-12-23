@@ -300,6 +300,13 @@ window.ATHLETE = {
     /* Vídeos de futebol 7 */
 
     {
+      title: "Benfica x GM2 - U11 ",
+      category: "Fut7",
+      duration: "04:30",
+      date: "2026",
+      url: "https://youtu.be/n9Mm7yOujtQ",
+    },
+    {
       title: "Benfica x RAIO - U11 ",
       category: "Fut7",
       duration: "02:09",
